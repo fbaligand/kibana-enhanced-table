@@ -67,7 +67,7 @@ export class DurationHumanVeryPreciseFormat {
     this.includeSpaceWithSuffix = includeSpaceWithSuffix;
   }
 
-  convert(duration: number): string {
+  convertToText(duration: number): string {
     const durationTimeUnit = timeUnits.find(timeUnit => timeUnit.name === this.inputFormat);
     const durationObject = computeDurationStructureBrokenDownByTimeUnit(duration * durationTimeUnit!.durationInMillis);
 
