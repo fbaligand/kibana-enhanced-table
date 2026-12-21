@@ -84,7 +84,7 @@ function renderButtons (computedColumn, computedColumns, showError, setValue, se
     actionIcons.push({
       id: 'enableComputedColumn',
       color: 'text',
-      type: 'eyeClosed',
+      type: 'eyeSlash',
       onClick: () => setValue('enabled', true),
       tooltip: i18n.translate('enhancedTable.params.computedColumns.enableColumnButtonTooltip', {
         defaultMessage: 'Enable column',
@@ -94,7 +94,8 @@ function renderButtons (computedColumn, computedColumns, showError, setValue, se
   if (computedColumns.length > 1) {
     actionIcons.push({
       id: 'dragHandle',
-      type: 'grab',
+      color: 'text',
+      type: 'dragVertical',
       tooltip: i18n.translate('enhancedTable.params.computedColumns.modifyPriorityButtonTooltip', {
         defaultMessage: 'Modify order by dragging',
       })

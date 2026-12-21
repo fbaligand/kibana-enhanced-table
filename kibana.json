@@ -1,6 +1,7 @@
 {
   "id": "enhancedTable",
-  "version": "kibana",
+  "version": "9.6.0",
+  "kibanaVersion": "9.6.0",
   "owner": {
     "name": "fbaligand"
   },

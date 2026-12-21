@@ -73,7 +73,7 @@ function renderButtons (fieldColumn, fieldColumns, showError, setValue, setField
     actionIcons.push({
       id: 'enableFieldColumn',
       color: 'text',
-      type: 'eyeClosed',
+      type: 'eyeSlash',
       onClick: () => setValue('enabled', true),
       tooltip: i18n.translate('enhancedTable.params.fieldColumns.enableColumnButtonTooltip', {
         defaultMessage: 'Enable column',
@@ -83,7 +83,8 @@ function renderButtons (fieldColumn, fieldColumns, showError, setValue, setField
   if (fieldColumns.length > 1) {
     actionIcons.push({
       id: 'dragHandle',
-      type: 'grab',
+      color: 'text',
+      type: 'dragVertical',
       tooltip: i18n.translate('enhancedTable.params.fieldColumns.modifyPriorityButtonTooltip', {
         defaultMessage: 'Modify order by dragging',
       })
