@@ -7,7 +7,7 @@ import type { DataPublicPluginStart } from '@kbn/data-plugin/public';
 import type { EmbeddableStart } from '@kbn/embeddable-plugin/public';
 import type { UiActionsStart } from '@kbn/ui-actions-plugin/public';
 
-import { setFormatService, setNotifications, setSearchService, setVisualization, setDataViewsStart, setThemeService } from './services';
+import { setFormatService, setNotifications, setSearchService, setVisualization, setDataViewsStart, setThemeService, setHttpService } from './services';
 
 import { enhancedTableVisTypeDefinition } from './enhanced-table-vis';
 import { documentTableVisTypeDefinition } from './document-table-vis';
@@ -63,6 +63,7 @@ export class EnhancedTablePlugin implements Plugin<void, void, TablePluginSetupD
     setDataViewsStart(deps.dataViews);
     setVisualization(deps.visualizations);
     setThemeService(core.theme);
+    setHttpService(core.http);
 
     registerUIActions(deps, enhancedTableVisTypeDefinition, 'EnhancedTable');
     registerUIActions(deps, documentTableVisTypeDefinition, 'DocumentTable');

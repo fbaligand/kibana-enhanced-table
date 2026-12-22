@@ -1,3 +1,5 @@
+import { getHttpService } from '../services';
+
 /* eslint-disable no-undef */
 function initStreamSaver() {
   const global = typeof window === 'object' ? window : this;
@@ -17,7 +19,7 @@ function initStreamSaver() {
     createWriteStream,
     supported: true,
     version: { full: '2.0.5', major: 2, minor: 0, dot: 5 },
-    mitm: 'https://jimmywarting.github.io/StreamSaver.js/mitm.html?version=2.0.0'
+    mitm: getHttpService().staticAssets.getPluginAssetHref('stream_saver/stream_saver_mitm.html')
   };
 
   /**
