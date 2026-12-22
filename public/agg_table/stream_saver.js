@@ -1,5 +1,7 @@
- /* eslint-disable no-undef */
- function initStreamSaver() {
+import { getHttpService } from '../services';
+
+/* eslint-disable no-undef */
+function initStreamSaver() {
   const global = typeof window === 'object' ? window : this;
 
   let mitmTransporter = null;
@@ -17,7 +19,7 @@
     createWriteStream,
     supported: true,
     version: { full: '2.0.5', major: 2, minor: 0, dot: 5 },
-    mitm: 'https://jimmywarting.github.io/StreamSaver.js/mitm.html?version=2.0.0'
+    mitm: getHttpService().basePath.prepend('/plugins/enhancedTable/assets/stream_saver/stream_saver_mitm.html')
   };
 
   /**
@@ -302,4 +304,11 @@
   return streamSaver;
 }
 
-export const streamSaver = initStreamSaver();
+let _streamSaver = null;
+
+export function getStreamSaver() {
+  if (_streamSaver == null) {
+    _streamSaver = initStreamSaver();
+  }
+  return _streamSaver;
+}

@@ -5,7 +5,7 @@ import { enhancedTableVisTypeDefinition } from './enhanced-table-vis';
 import { documentTableVisTypeDefinition } from './document-table-vis';
 
 import { DataPublicPluginStart } from '../../../src/plugins/data/public';
-import { setFormatService, setNotifications, setQueryService, setSearchService } from './services';
+import { setFormatService, setNotifications, setQueryService, setSearchService, setHttpService } from './services';
 
 
 /** @internal */
@@ -45,5 +45,6 @@ export class EnhancedTablePlugin implements Plugin<Promise<void>, void> {
     setNotifications(core.notifications);
     setQueryService(data.query);
     setSearchService(data.search);
+    setHttpService(core.http);
   }
 }

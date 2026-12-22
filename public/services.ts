@@ -1,5 +1,5 @@
 import { createGetterSetter } from '../../../src/plugins/opensearch_dashboards_utils/public';
-import { NotificationsStart } from '../../../src/core/public';
+import { NotificationsStart, HttpStart } from '../../../src/core/public';
 import { DataPublicPluginStart } from '../../../src/plugins/data/public';
 
 export const [getFormatService, setFormatService] = createGetterSetter<
@@ -17,3 +17,7 @@ export const [getQueryService, setQueryService] = createGetterSetter<
 export const [getSearchService, setSearchService] = createGetterSetter<
   DataPublicPluginStart['search']
 >('Search');
+
+export const [getHttpService, setHttpService] = createGetterSetter<
+  HttpStart
+>('HttpStart');

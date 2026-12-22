@@ -9,7 +9,7 @@ import { fieldFormatter } from '../utils/field_formatter';
 import { computeColumnTotal } from '../utils/column_total_computer';
 import { handleCourierRequest } from '../data_load/kibana_cloned_code/courier';
 import { createTable } from '../data_load/document-table-response-handler';
-import { streamSaver } from './stream_saver';
+import { getStreamSaver } from './stream_saver';
 
 export function KbnEnhancedAggTable(config, RecursionHelper) {
   const fieldFormats = getFormatService();
@@ -74,7 +74,7 @@ export function KbnEnhancedAggTable(config, RecursionHelper) {
 
         // write rendered table
         let csvBuffer = self.toCsv($scope.table, formatted, true);
-        const fileStream = streamSaver.createWriteStream(self.csv.filename, { size: csvBuffer.byteLength * self.csv.totalHits / $scope.table.rows.length });
+        const fileStream = getStreamSaver().createWriteStream(self.csv.filename, { size: csvBuffer.byteLength * self.csv.totalHits / $scope.table.rows.length });
         const fileWriter = fileStream.getWriter();
         fileWriter.write(csvBuffer);
 
