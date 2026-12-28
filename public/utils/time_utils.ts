@@ -124,7 +124,7 @@ function roundDate(roundUnit: string, roundUp: boolean, date: Date, dayOfWeekNum
     date.setDate(1);
   }
   if (roundUnit.match(/[w]/)) {
-    const dayOfWeekToDay = Math.abs(date.getDay() - dayOfWeekNumber);
+    const dayOfWeekToDay = (date.getDay() - dayOfWeekNumber + 7) % 7;
     date.setDate(date.getDate() - dayOfWeekToDay);
   }
   if (roundUnit.match(/[yMwd]/)) {
